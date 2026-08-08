@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>THE LEGENDARY DAD</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         START
+    ========================== -->
+
+    <section id="startScreen" class="screen">
+
+        <div class="startPanel">
+
+            <div class="systemText">
+                FAMILY QUEST SYSTEM
+            </div>
+
+            <div class="logoSmall">
+                RPG SPECIAL EDITION
+            </div>
+
+            <h1>QUEST</h1>
+
+            <h2>THE LEGENDARY DAD</h2>
+
+            <p>
+                세상에서 가장 특별한 모험이 시작됩니다.
+            </p>
+
+            <button id="startButton" class="mainButton">
+                QUEST START
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         HERO SELECT
+    ========================== -->
+
+    <section id="selectScreen" class="screen hidden">
+
+        <div class="screenHeader">
+
+            <div class="chapter">
+                CHAPTER 01
+            </div>
+
+            <h2>SELECT YOUR HERO</h2>
+
+            <p>
+                전투에 사용할 영웅을 선택하세요.
+            </p>
+
+        </div>
+
+
+        <div class="heroList">
+
+            <!-- KNIGHT -->
+
+            <div class="heroCard" data-hero="knight">
+
+                <div class="heroIcon">
+                    ⚔️
+                </div>
+
+                <h3>
+                    IRON KNIGHT
+                </h3>
+
+                <div class="heroType">
+                    BALANCED
+                </div>
+
+                <div class="statRow">
+                    <span>HP</span>
+                    <strong>125</strong>
+                </div>
+
+                <div class="statRow">
+                    <span>MP</span>
+                    <strong>55</strong>
+                </div>
+
+                <div class="skillPreview">
+                    <p>⚔ POWER SLASH</p>
+                    <p>🔥 FIREBALL</p>
+                    <p>⚡ THUNDER</p>
+                    <p>✨ ENERGY RECOVER</p>
+                </div>
+
+            </div>
+
+
+            <!-- MAGE -->
+
+            <div class="heroCard" data-hero="mage">
+
+                <div class="heroIcon">
+                    🧙
+                </div>
+
+                <h3>
+                    ARCANE MAGE
+                </h3>
+
+                <div class="heroType">
+                    MAGIC
+                </div>
+
+                <div class="statRow">
+                    <span>HP</span>
+                    <strong>95</strong>
+                </div>
+
+                <div class="statRow">
+                    <span>MP</span>
+                    <strong>80</strong>
+                </div>
+
+                <div class="skillPreview">
+                    <p>⚔ POWER SLASH</p>
+                    <p>🔥 FIREBALL</p>
+                    <p>⚡ THUNDER</p>
+                    <p>✨ ENERGY RECOVER</p>
+                </div>
+
+            </div>
+
+
+            <!-- ROGUE -->
+
+            <div class="heroCard" data-hero="rogue">
+
+                <div class="heroIcon">
+                    🥷
+                </div>
+
+                <h3>
+                    SHADOW ROGUE
+                </h3>
+
+                <div class="heroType">
+                    CRITICAL
+                </div>
+
+                <div class="statRow">
+                    <span>HP</span>
+                    <strong>105</strong>
+                </div>
+
+                <div class="statRow">
+                    <span>MP</span>
+                    <strong>65</strong>
+                </div>
+
+                <div class="skillPreview">
+                    <p>⚔ POWER SLASH</p>
+                    <p>🔥 FIREBALL</p>
+                    <p>⚡ THUNDER</p>
+                    <p>✨ ENERGY RECOVER</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <button
+            id="selectButton"
+            class="mainButton"
+            disabled
+        >
+            SELECT HERO
+        </button>
+
+    </section>
+
+
+    <!-- =========================
+         BATTLE
+    ========================== -->
+
+    <section id="battleScreen" class="screen hidden">
+
+        <div class="battleTop">
+
+            <div id="stageText">
+                STAGE 1 / 3
+            </div>
+
+            <div id="battleTurn">
+                PLAYER TURN
+            </div>
+
+        </div>
+
+
+        <!-- ENEMY -->
+
+        <div class="enemyArea">
+
+            <div class="enemyInfo">
+
+                <div class="enemyName">
+
+                    <span id="enemyName">
+                        THE WORK MONSTER
+                    </span>
+
+                    <span id="enemyLevel">
+                        Lv.01
+                    </span>
+
+                </div>
+
+
+                <div class="hpBar">
+                    <div id="enemyHP"></div>
+                </div>
+
+
+                <div
+                    id="enemyHPText"
+                    class="hpNumber"
+                >
+                    90 / 90
+                </div>
+
+            </div>
+
+
+            <div
+                id="enemyMonster"
+                class="enemyMonster"
+            >
+                👹
+            </div>
+
+        </div>
+
+
+        <!-- BATTLE VS -->
+
+        <div class="vsText">
+            VS
+        </div>
+
+
+        <!-- PLAYER -->
+
+        <div class="playerArea">
+
+            <div
+                id="playerMonster"
+                class="playerMonster"
+            >
+                ⚔️
+            </div>
+
+
+            <div class="playerInfo">
+
+                <div class="playerName">
+
+                    <span id="playerName">
+                        HERO
+                    </span>
+
+                    <span>
+                        Lv.01
+                    </span>
+
+                </div>
+
+
+                <div class="hpBar">
+                    <div id="playerHP"></div>
+                </div>
+
+
+                <div
+                    id="playerHPText"
+                    class="hpNumber"
+                >
+                    100 / 100
+                </div>
+
+
+                <div class="mpBar">
+                    <div id="playerMP"></div>
+                </div>
+
+
+                <div
+                    id="playerMPText"
+                    class="mpNumber"
+                >
+                    MP 50 / 50
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MESSAGE -->
+
+        <div id="battleMessage">
+            전투를 시작합니다.
+        </div>
+
+
+        <!-- SKILLS -->
+
+        <div id="skillMenu" class="skillMenu">
+
+            <button
+                class="skillButton"
+                data-skill="0"
+            >
+                <span>⚔️</span>
+
+                <strong>
+                    POWER SLASH
+                </strong>
+
+                <small>
+                    DMG 25
+                </small>
+            </button>
+
+
+            <button
+                class="skillButton"
+                data-skill="1"
+            >
+                <span>🔥</span>
+
+                <strong>
+                    FIREBALL
+                </strong>
+
+                <small>
+                    DMG 34 / MP 8
+                </small>
+            </button>
+
+
+            <button
+                class="skillButton"
+                data-skill="2"
+            >
+                <span>⚡</span>
+
+                <strong>
+                    THUNDER
+                </strong>
+
+                <small>
+                    DMG 45 / MP 14
+                </small>
+            </button>
+
+
+            <button
+                class="skillButton"
+                data-skill="3"
+            >
+                <span>✨</span>
+
+                <strong>
+                    ENERGY RECOVER
+                </strong>
+
+                <small>
+                    MP +25
+                </small>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         VICTORY
+    ========================== -->
+
+    <section
+        id="victoryScreen"
+        class="screen hidden"
+    >
+
+        <div class="victoryPanel">
+
+            <div class="victorySmall">
+                BATTLE COMPLETE
+            </div>
+
+            <div class="victoryIcon">
+                ★
+            </div>
+
+            <h1>
+                VICTORY
+            </h1>
+
+            <p>
+                모든 전투에서 승리하였습니다.
+            </p>
+
+
+            <div class="rankBox">
+
+                <div class="rankTitle">
+                    RANK UP
+                </div>
+
+                <div class="rankChange">
+
+                    <span>
+                        RANK C
+                    </span>
+
+                    <b>
+                        →
+                    </b>
+
+                    <strong>
+                        RANK B
+                    </strong>
+
+                </div>
+
+
+                <div class="expBar">
+                    <div id="expBar"></div>
+                </div>
+
+                <small>
+                    EXPERIENCE +9999
+                </small>
+
+            </div>
+
+
+            <button
+                id="nextButton"
+                class="mainButton"
+            >
+                NEXT →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ENDING
+    ========================== -->
+
+    <section
+        id="endingScreen"
+        class="screen hidden"
+    >
+
+        <!-- GLITCH -->
+
+        <div id="glitchLayer">
+
+            <div class="glitchNoise"></div>
+
+            <div class="terminal">
+
+                <div>
+                    SYSTEM INITIALIZING...
+                </div>
+
+                <div>
+                    MEMORY CHECK : OK
+                </div>
+
+                <div>
+                    QUEST DATA : COMPLETE
+                </div>
+
+                <div class="glitchImportant">
+                    SPECIAL EVENT DETECTED
+                </div>
+
+                <div>
+                    ACCESSING FINAL REWARD...
+                </div>
+
+            </div>
+
+            <div class="scanLine"></div>
+
+        </div>
+
+
+        <!-- FINAL -->
+
+        <div id="endingContent">
+
+            <div class="endingSmall">
+                ★ QUEST COMPLETE ★
+            </div>
+
+
+            <div class="endingTitle">
+                LEGENDARY
+            </div>
+
+
+            <div class="endingDad">
+                DAD
+            </div>
+
+
+            <div class="endingMessage">
+                아빠 생신 축하드려요!
+            </div>
+
+
+            <div class="endingSub">
+                오늘의 특별한 퀘스트가 완료되었습니다.
+            </div>
+
+
+            <div class="rewardBox">
+
+                <div>
+                    QUEST REWARD
+                </div>
+
+                <strong>
+                    ❤️ 가족의 사랑 MAX
+                </strong>
+
+            </div>
+
+
+            <div id="fireworks"></div>
+
+
+            <button
+                id="restartButton"
+                class="mainButton"
+            >
+                PLAY AGAIN
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
